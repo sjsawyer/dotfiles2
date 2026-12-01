@@ -94,6 +94,10 @@ set-hook -g pane-focus-in 'run-shell -b "#{?@restoring,true,tmux set -p -t #{hoo
 # (shaun) don't clear history on C-L
 bind -n C-l send-keys C-l \; run 'sleep 0.2'
 
+# (shaun) open the last URL on screen in Firefox (C-a C-o). Overrides the default C-o binding (rotate-window), which I
+# don't use. capture-pane -J joins wrapped lines so long URLs (e.g. gcloud OAuth links) come through whole.
+bind C-o run-shell -b "tmux capture-pane -J -p | grep -oE 'https?://[^[:space:]]+' | tail -1 | xargs open -a Firefox"
+
 
 # -- windows & pane creation ---------------------------------------------------
 
